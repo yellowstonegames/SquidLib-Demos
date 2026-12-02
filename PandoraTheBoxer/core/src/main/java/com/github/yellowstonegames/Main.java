@@ -659,6 +659,10 @@ public class Main extends ApplicationAdapter {
         viewport.update(ZOOMED_HORIZONTAL, ZOOMED_VERTICAL, false);
         // Very dark blue for the background color.
         ScreenUtils.clear(.14f, .15f, .2f, 1f);
+
+        player.visual.update(time);
+        viewport.getCamera().position.set(player.visual.sprite.getX(), player.visual.sprite.getY(), 0);
+        viewport.getCamera().update();
         // Vital to get things to display. I don't actually know what the "combined" matrix is here.
         batch.setProjectionMatrix(camera.combined);
         // We need to apply() the viewport here in case it changed for any reason, such as from key inputs.
@@ -666,10 +670,15 @@ public class Main extends ApplicationAdapter {
         batch.begin();
         for (int i = 0, n = order.size; i < n; i++) {
             Vector4 pos = order.get(i);
-            // Updates each voxel in "everything" and then draws it with the parameters needed for rotation.
-            map.everything.get(pos).update(time).draw(batch, map.center.x, map.center.y, map.cosRotation, map.sinRotation);
+
+            // Updates each voxel in "everything" except the player, which we already updated to get the right
+            // camera position.
+            IsoSprite spr = map.everything.get(pos);
+            if(spr != player.visual)
+                spr.update(time);
+            // Then, draws the updated sprites with the parameters needed for rotation.
+            spr.draw(batch, map.center.x, map.center.y, map.cosRotation, map.sinRotation);
         }
-        viewport.getCamera().position.set(player.visual.sprite.getX(), player.visual.sprite.getY(), 0);
 
         // TODO: needs updating; boxes need boxing.
         Vector3 pos = player.getPosition();
