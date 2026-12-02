@@ -230,7 +230,7 @@ public class Main extends ApplicationAdapter {
      * The base width and height in tiles of a map; this may vary slightly when the map is created, for variety.
      * The variance only goes up by 0 to 3 width and height (by the same amount).
      */
-    public static final int MAP_SIZE = 25;
+    public static final int MAP_SIZE = 20;
     /**
      * The maximum number of voxels and creatures that can be stacked on top of each other in the map; typically also
      * includes some room to jump higher.
@@ -244,7 +244,7 @@ public class Main extends ApplicationAdapter {
      * A scale factor applied to the smaller pixel art "canvas" so scaling it doesn't get as blurry. This works well
      * if it's set to about 4 or 8, with 4 being a little more blurry and 8 being a little less. They're very similar.
      */
-    public static int ZOOM = 4;
+    public static int ZOOM = 2;
     /**
      * To avoid having to cast ZOOM to a float and divide by it repeatedly, we just store its inverse here.
      */
@@ -515,7 +515,7 @@ public class Main extends ApplicationAdapter {
         // ScreenViewport is not always a great choice, but here we want only pixel-perfect zooms, and it can do that.
         viewport = new ScreenViewport(camera);
         // This makes the pixel-perfect view potentially much larger, but always scales by an integer multiple.
-        viewport.setUnitsPerPixel(INVERSE_ZOOM);
+        viewport.setUnitsPerPixel(INVERSE_ZOOM * 0.5f);
         // This FitViewport scales the world up to fit the screen, adding empty space as needed at the edges.
         growingViewport = new FitViewport(ZOOMED_HORIZONTAL, ZOOMED_VERTICAL);
         // The FrameBuffer allows us to draw off-screen to a pixel-perfect "canvas" and scale it to any size later.

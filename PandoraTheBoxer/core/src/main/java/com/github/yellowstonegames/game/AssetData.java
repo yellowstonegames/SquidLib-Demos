@@ -24,7 +24,6 @@ import com.github.tommyettinger.ds.NumberedSet;
  * number to make (usually) an animation frame with that index. The numbers can be finicky; make sure to start at 0 and
  * not include any initial 0 otherwise ("0", "1", "2", is good, but "00", "01", "02" is not).
  */
-@SuppressWarnings("PointlessArithmeticExpression")
 public final class AssetData {
     /**
      * The horizontal distance in pixels between adjacent tiles. This is equivalent to the distance of one diagonal side
@@ -32,21 +31,21 @@ public final class AssetData {
      * <br>
      * This depends on your exact terrain assets, and it will potentially change if your art does.
      */
-    public static final int TILE_WIDTH = 32;
+    public static final int TILE_WIDTH = 64;
     /**
      * The vertical distance in pixels between adjacent tiles. This is equivalent to the distance of one diagonal side
      * of the diamond-shaped top of any solid tile here, measured from bottom to top for a single side.
      * <br>
      * This depends on your exact terrain assets, and it will potentially change if your art does.
      */
-    public static final int TILE_HEIGHT = 16;
+    public static final int TILE_HEIGHT = 32;
     /**
      * The vertical distance in pixels between stacked tiles. This is equivalent to the distance of a vertical side of
      * any full-sized solid tile (on the left or right side of the block), measured from bottom to top of a solid side.
      * <br>
      * This depends on your exact terrain assets, and it will potentially change if your art does.
      */
-    public static final int TILE_DEPTH = 32;
+    public static final int TILE_DEPTH = 64;
 
     public static final int NORTH  = 1 << 3;
     public static final int EAST   = 1 << 2;
