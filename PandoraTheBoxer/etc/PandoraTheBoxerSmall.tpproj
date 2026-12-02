@@ -1,6 +1,6 @@
-name=PandoraTheBoxer
+name=PandoraTheBoxerSmall
 filename=
-output=.
+output=small
 
 alias=true
 alphaThreshold=0
@@ -34,7 +34,7 @@ prettyPrint=false
 legacyOutput=false
 
 scaleFactors=[{suffix:"",factor:1,resampling:bicubic}]
-inputFiles=[{path:../raw,type:Input,dirFilePrefix:null,recursive:true,flattenPaths:true}]
+inputFiles=[{path:../raw_small,type:Input,dirFilePrefix:null,recursive:true,flattenPaths:true}]
 keepInputFileExtensions=false
 
 

@@ -45,7 +45,7 @@ public final class AssetData {
      * <br>
      * This depends on your exact terrain assets, and it will potentially change if your art does.
      */
-    public static final int TILE_DEPTH = 64;
+    public static final int TILE_DEPTH = 72;
 
     public static final int NORTH  = 1 << 3;
     public static final int EAST   = 1 << 2;
