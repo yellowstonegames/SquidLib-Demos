@@ -45,7 +45,7 @@ public final class AssetData {
      * <br>
      * This depends on your exact terrain assets, and it will potentially change if your art does.
      */
-    public static final int TILE_DEPTH = 72;
+    public static final int TILE_DEPTH = 64;
 
     public static final int NORTH  = 1 << 3;
     public static final int EAST   = 1 << 2;
@@ -64,6 +64,10 @@ public final class AssetData {
         "Rock_Cube_angle1",
         "Rock_Cube_angle2",
         "Rock_Cube_angle3",
+        "Rock_Internal_angle0",
+        "Rock_Internal_angle1",
+        "Rock_Internal_angle2",
+        "Rock_Internal_angle3",
         "Rock_Nick_angle0",
         "Rock_Nick_angle1",
         "Rock_Nick_angle2",
@@ -88,6 +92,10 @@ public final class AssetData {
         "Rock_Lichen_Cube_angle1",
         "Rock_Lichen_Cube_angle2",
         "Rock_Lichen_Cube_angle3",
+        "Rock_Lichen_Internal_angle0",
+        "Rock_Lichen_Internal_angle1",
+        "Rock_Lichen_Internal_angle2",
+        "Rock_Lichen_Internal_angle3",
         "Rock_Lichen_Nick_angle0",
         "Rock_Lichen_Nick_angle1",
         "Rock_Lichen_Nick_angle2",
@@ -112,6 +120,10 @@ public final class AssetData {
         "Rock_Moss_Cube_angle1",
         "Rock_Moss_Cube_angle2",
         "Rock_Moss_Cube_angle3",
+        "Rock_Moss_Internal_angle0",
+        "Rock_Moss_Internal_angle1",
+        "Rock_Moss_Internal_angle2",
+        "Rock_Moss_Internal_angle3",
         "Rock_Moss_Nick_angle0",
         "Rock_Moss_Nick_angle1",
         "Rock_Moss_Nick_angle2",

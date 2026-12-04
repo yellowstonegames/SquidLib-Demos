@@ -492,24 +492,30 @@ public class LocalMap {
                 detail = ((detail << 1) ^ detail >> 31);
                 int height = dungeon[f][g] == '#' ? GROUND_LEVEL + 1 : GROUND_LEVEL - 1;
                 // tile ID 4 is a solid rock cube.
-                map.setTile(f, g, height, detail * 24 + 4 + random.next(2));
+
                 if(height == GROUND_LEVEL - 1){
                     int n = elevation.contains(f+1, g+1) ? AssetData.NORTH : 0;
                     int w = elevation.contains(f+1, g  ) ? AssetData.WEST : 0;
                     int s = elevation.contains(f  , g  ) ? AssetData.SOUTH : 0;
                     int e = elevation.contains(f  , g+1) ? AssetData.EAST : 0;
-                    map.setTile(f, g, GROUND_LEVEL, AssetData.SLOPE_INDICES[detail][n|w|s|e]);
+                    int index = AssetData.SLOPE_INDICES[detail][n|w|s|e];
+                    map.setTile(f, g, GROUND_LEVEL, index);
+                    if(index == -1){
+                        map.setTile(f, g, GROUND_LEVEL - 1, detail * 28 + 8 + random.next(2));
+                    }
+                } else {
+                    map.setTile(f, g, height, detail * 28 + 4 + random.next(2));
                 }
                 // Anything below one of these tiles must be solid.
                 for (int h = height - 1; h >= 0; h--) {
-                    map.setTile(f, g, h, detail * 24 + 4 + random.next(2));
+                    map.setTile(f, g, h, detail * 28 + 8 + random.next(2));
                 }
             }
         }
 
         map.setTile(stairsUpCenter.x, stairsUpCenter.y, GROUND_LEVEL, AssetData.SLOPE_INDICES[1][AssetData.NORTH | AssetData.WEST]);
         map.floors.remove(stairsUpCenter);
-        map.setTile(stairsUpCenter.x+1, stairsUpCenter.y, GROUND_LEVEL, 28 + random.next(2));
+        map.setTile(stairsUpCenter.x+1, stairsUpCenter.y, GROUND_LEVEL, 28 + 4 + random.next(2));
         map.floors.remove(stairsUpCenter.x + 1, stairsUpCenter.y);
         map.setTile(stairsUpCenter.x+1, stairsUpCenter.y, GROUND_LEVEL + 1, AssetData.SLOPE_INDICES[1][AssetData.NORTH | AssetData.WEST]);
 
