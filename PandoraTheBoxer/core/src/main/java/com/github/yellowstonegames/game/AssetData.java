@@ -163,7 +163,7 @@ public final class AssetData {
             "Rock_Slope_angle3",
             "Rock_Nick_angle2",
             "Rock_Nick_angle3",
-            "Rock_Cube_angle0",
+            "Rock_Internal_angle0",
         },
         {
             "Empty_angle0",
@@ -181,7 +181,7 @@ public final class AssetData {
             "Rock_Lichen_Slope_angle3",
             "Rock_Lichen_Nick_angle2",
             "Rock_Lichen_Nick_angle3",
-            "Rock_Lichen_Cube_angle0",
+            "Rock_Lichen_Internal_angle0",
         },
         {
             "Empty_angle0",
@@ -199,7 +199,7 @@ public final class AssetData {
             "Rock_Moss_Slope_angle3",
             "Rock_Moss_Nick_angle2",
             "Rock_Moss_Nick_angle3",
-            "Rock_Moss_Cube_angle0",
+            "Rock_Moss_Internal_angle0",
         },
     };
 
