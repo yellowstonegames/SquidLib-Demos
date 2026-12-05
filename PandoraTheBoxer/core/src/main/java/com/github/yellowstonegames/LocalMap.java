@@ -21,6 +21,7 @@ import com.github.yellowstonegames.util.VoxelCollider;
 
 import static com.badlogic.gdx.math.MathUtils.round;
 import static com.github.yellowstonegames.Main.GROUND_LEVEL;
+import static com.github.yellowstonegames.game.AssetData.SLOPE_COUNT;
 
 /**
  * Stores a current "level" of the game and its contents, including moving beings and immobile terrain.
@@ -501,21 +502,21 @@ public class LocalMap {
                     int index = AssetData.SLOPE_INDICES[detail][n|w|s|e];
                     map.setTile(f, g, GROUND_LEVEL, index);
                     if(index == -1){
-                        map.setTile(f, g, GROUND_LEVEL - 1, detail * 28 + 8 + random.next(2));
+                        map.setTile(f, g, GROUND_LEVEL - 1, detail * SLOPE_COUNT + 4 + random.next(2));
                     }
                 } else {
-                    map.setTile(f, g, height, detail * 28 + 4 + random.next(2));
+                    map.setTile(f, g, height, detail * SLOPE_COUNT + 4 + random.next(2));
                 }
                 // Anything below one of these tiles must be solid.
                 for (int h = height - 1; h >= 0; h--) {
-                    map.setTile(f, g, h, detail * 28 + 8 + random.next(2));
+                    map.setTile(f, g, h, detail * SLOPE_COUNT + 4 + random.next(2));
                 }
             }
         }
 
         map.setTile(stairsUpCenter.x, stairsUpCenter.y, GROUND_LEVEL, AssetData.SLOPE_INDICES[1][AssetData.NORTH | AssetData.WEST]);
         map.floors.remove(stairsUpCenter);
-        map.setTile(stairsUpCenter.x+1, stairsUpCenter.y, GROUND_LEVEL, 28 + 4 + random.next(2));
+        map.setTile(stairsUpCenter.x+1, stairsUpCenter.y, GROUND_LEVEL, SLOPE_COUNT + 4 + random.next(2));
         map.floors.remove(stairsUpCenter.x + 1, stairsUpCenter.y);
         map.setTile(stairsUpCenter.x+1, stairsUpCenter.y, GROUND_LEVEL + 1, AssetData.SLOPE_INDICES[1][AssetData.NORTH | AssetData.WEST]);
 

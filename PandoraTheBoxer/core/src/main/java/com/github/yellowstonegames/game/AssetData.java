@@ -64,10 +64,6 @@ public final class AssetData {
         "Rock_Cube_angle1",
         "Rock_Cube_angle2",
         "Rock_Cube_angle3",
-        "Rock_Internal_angle0",
-        "Rock_Internal_angle1",
-        "Rock_Internal_angle2",
-        "Rock_Internal_angle3",
         "Rock_Nick_angle0",
         "Rock_Nick_angle1",
         "Rock_Nick_angle2",
@@ -92,10 +88,6 @@ public final class AssetData {
         "Rock_Lichen_Cube_angle1",
         "Rock_Lichen_Cube_angle2",
         "Rock_Lichen_Cube_angle3",
-        "Rock_Lichen_Internal_angle0",
-        "Rock_Lichen_Internal_angle1",
-        "Rock_Lichen_Internal_angle2",
-        "Rock_Lichen_Internal_angle3",
         "Rock_Lichen_Nick_angle0",
         "Rock_Lichen_Nick_angle1",
         "Rock_Lichen_Nick_angle2",
@@ -120,10 +112,6 @@ public final class AssetData {
         "Rock_Moss_Cube_angle1",
         "Rock_Moss_Cube_angle2",
         "Rock_Moss_Cube_angle3",
-        "Rock_Moss_Internal_angle0",
-        "Rock_Moss_Internal_angle1",
-        "Rock_Moss_Internal_angle2",
-        "Rock_Moss_Internal_angle3",
         "Rock_Moss_Nick_angle0",
         "Rock_Moss_Nick_angle1",
         "Rock_Moss_Nick_angle2",
@@ -140,6 +128,11 @@ public final class AssetData {
         "Rock_Moss_Valley_angle1",
         "Rock_Moss_Valley_angle2",
         "Rock_Moss_Valley_angle3");
+
+    /**
+     * How many different images there are of different rotations and slope variants on the same type of land.
+     */
+    public static final int SLOPE_COUNT = 24;
 
     /**
      * 3 arrays of 16 combinations of corner heights. The index into the outer array should correspond to whether you
